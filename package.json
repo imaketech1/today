@@ -1,0 +1,53 @@
+{
+  "name": "Today",
+  "description": "A simple desktop weather app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": {
+    "name": "I Make Tech",
+    "email": "imaketechofficial@gmail.com"
+  },
+  "homepage": "https://github.com/imaketech1/today",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"electron .\"",
+    "build": "vite build",
+    "build:electron": "tsc -p electron && electron-builder",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "lucide-react": "^0.536.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.5",
+    "electron-builder": "^26.0.12",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vite-plugin-pwa": "^1.0.2"
+  },
+  "build": {
+    "appId": "xyz.imaketech.weatherapp",
+    "productName": "Today",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "electron/**/*",
+      "public/**/*" 
+
+    ],
+    "directories": {
+      "buildResources": "public"
+    },
+    "linux": {
+      "target": "deb",
+      "icon": "public/icon.png"
+    }
+  }
+}
